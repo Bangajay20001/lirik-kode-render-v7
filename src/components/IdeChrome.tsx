@@ -570,6 +570,35 @@ export const IdeChrome: React.FC<IdeChromeProps> = ({
           fontFamily: "'DejaVu Sans', sans-serif",
         }}
       >
+        {/* Tab credit standar kita (Susis: "▣ jay.rs ●" tab pertama, underline aksen) */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            padding: `0 ${24 * R}px`,
+            backgroundColor: palette.bg,
+            borderRight: `${R}px solid ${palette.chromeBorder}`,
+            borderBottom: `${3 * R}px solid ${langPreset.accent}`,
+            color: palette.tabActiveText,
+            fontSize: 16 * R,
+            fontWeight: 700,
+            textShadow: `0 0 ${Math.round(14 * R * glowIntensity)}px ${langPreset.accent}`,
+          }}
+        >
+          <LangBadge language={language} active />
+          <span>jay.rs</span>
+          <span
+            style={{
+              width: 8 * R,
+              height: 8 * R,
+              borderRadius: '50%',
+              backgroundColor: langPreset.accent,
+              marginLeft: 14 * R,
+              boxShadow: `0 0 ${Math.round(10 * R * glowIntensity)}px ${langPreset.accent}`,
+            }}
+          />
+        </div>
+
         <div
           style={{
             display: 'flex',
