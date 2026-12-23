@@ -1,11 +1,11 @@
-name: Render Kicau Mania v2 master 60fps
+name: Render Aitakatta master 60fps
 on:
   workflow_dispatch:
     inputs:
       composition: {required: true, default: 'MainComposition'}
-      total_frames: {required: true, default: '1947', type: number}
-      chunks: {required: true, default: '8', type: number}
-      label: {required: true, default: 'kicau-v2-60'}
+      total_frames: {required: true, default: '3600', type: number}
+      chunks: {required: true, default: '12', type: number}
+      label: {required: true, default: 'aitakatta-60'}
 permissions: {contents: read}
 jobs:
   prepare:
@@ -35,7 +35,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: |
           mkdir -p out
-          npx remotion render src/index.ts "${{ inputs.composition }}" "out/chunk-${{ matrix.chunk.i }}.mp4" --frames=${{ matrix.chunk.from }}-${{ matrix.chunk.to }} --concurrency=2 --codec=h264 --crf=14 --gl=swangle
+          npx remotion render src/index.ts "${{ inputs.composition }}" "out/chunk-${{ matrix.chunk.i }}.mp4" --frames=${{ matrix.chunk.from }}-${{ matrix.chunk.to }} --concurrency=2 --codec=h264 --crf=16 --props='{"targetFps":"60"}' --gl=swangle
           ffprobe -v error -show_entries stream=width,height,avg_frame_rate,nb_frames -show_entries format=duration -of default=noprint_wrappers=1 "out/chunk-${{ matrix.chunk.i }}.mp4" || true
       - uses: actions/upload-artifact@v4
         with: {name: 'chunk-${{ inputs.label }}-${{ matrix.chunk.i }}', path: 'out/chunk-${{ matrix.chunk.i }}.mp4', retention-days: 3}
